@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual Parser — Compiler Design</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">⟨/⟩</span><div><b>VISUAL PARSER</b><small>Compiler Design Lab</small></div></div>
+  <span class="badge">Interactive Learning Tool</span>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">COMPILER DESIGN · PARSING</p>
+    <h1>Parse Stack <span>&</span> Parse Tree</h1>
+    <p class="sub">Explore how an arithmetic expression is parsed, one step at a time.</p>
+  </section>
+  <section class="input-card">
+    <label for="expression">Arithmetic expression</label>
+    <div class="input-row">
+      <input id="expression" value="a + b * c" spellcheck="false" placeholder="Example: (a + b) * c">
+      <button id="generate">Generate</button>
+      <button id="reset" class="secondary">Reset</button>
+    </div>
+    <p class="hint">Supports identifiers, numbers, + − * / and parentheses.</p>
+    <div class="examples"><span>Try:</span><button class="example">a + b * c</button><button class="example">(a + b) * c</button><button class="example">12 / (x - 3)</button></div>
+  </section>
+  <div id="error" class="error" role="alert"></div>
+  <section class="stats">
+    <div><small>LEXICAL TOKENS</small><b id="tokenCount">—</b></div>
+    <div><small>PARSER STEPS</small><b id="stepCount">—</b></div>
+    <div><small>STATUS</small><b id="status">Waiting</b></div>
+  </section>
+  <section class="panels">
+    <article class="panel">
+      <div class="panel-head"><div><h2>Parsing Steps</h2><p>Stack/action trace</p></div><div class="controls"><button id="prev" disabled>← Prev</button><button id="next" disabled>Next →</button><button id="play" disabled>▶ Play</button></div></div>
+      <div class="progress"><div id="progress"></div></div>
+      <div class="step-label" id="stepLabel">Generate an expression to begin.</div>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Stack / Action</th><th>Remaining Input</th></tr></thead><tbody id="steps"></tbody></table></div>
+    </article>
+    <article class="panel tree-panel">
+      <div class="panel-head"><div><h2>Parse Tree</h2><p>Expression structure</p></div><span class="tree-tag">AST view</span></div>
+      <div id="tree" class="tree-area"><div class="placeholder">Your parse tree will appear here.</div></div>
+    </article>
+  </section>
+  <section class="panel token-panel"><div class="panel-head"><div><h2>Token Stream</h2><p>Lexical analysis output</p></div></div><div id="tokens" class="token-stream">—</div></section>
+  <section class="grammar">
+    <h2>Grammar used</h2>
+    <div class="grammar-grid"><code>E → T ((+ | −) T)*</code><code>T → F ((* | /) F)*</code><code>F → identifier | number | (E)</code></div>
+    <p>Multiplication/division have higher precedence than addition/subtraction. Parentheses override precedence.</p>
+  </section>
+</main>
+<footer>Built for Compiler Design learning · Python + Flask + HTML + CSS + JavaScript</footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
